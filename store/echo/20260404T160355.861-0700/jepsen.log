@@ -1,0 +1,255 @@
+2026-04-04 16:03:55,930{GMT}	INFO	[jepsen test runner] jepsen.core: Command line:
+lein run test -w echo --bin /Users/johnglen.siy/go/bin/maelstrom-echo --node-count 1 --time-limit 10
+2026-04-04 16:03:56,002{GMT}	INFO	[jepsen test runner] jepsen.core: Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 1
+ :availability nil
+ :max-txn-length 4
+ :concurrency 1
+ :db
+ #object[maelstrom.db$db$reify__16142
+         "0x667713c4"
+         "maelstrom.db$db$reify__16142@667713c4"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "echo"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x2f8cb4c9" "2026-04-04T16:03:55.861-07:00"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15251
+         "0x7934164c"
+         "maelstrom.net$jepsen_net$reify__15251@7934164c"]
+ :client
+ #object[maelstrom.workload.echo$client$reify__16863
+         "0x93a793a"
+         "maelstrom.workload.echo$client$reify__16863@93a793a"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x232bfb3c"
+         "java.util.concurrent.CyclicBarrier@232bfb3c"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 5
+ :checker
+ #object[jepsen.checker$compose$reify__11881
+         "0x69cb296c"
+         "jepsen.checker$compose$reify__11881@69cb296c"]
+ :argv
+ ("test"
+  "-w"
+  "echo"
+  "--bin"
+  "/Users/johnglen.siy/go/bin/maelstrom-echo"
+  "--node-count"
+  "1"
+  "--time-limit"
+  "10")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16416@3014c46f"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16397@6abd88fe"]})
+ :nodes ["n0"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "/Users/johnglen.siy/go/bin/maelstrom-echo"
+ :generator
+ (jepsen.generator.TimeLimit
+  {:limit 10000000000,
+   :cutoff nil,
+   :gen (jepsen.generator.Any
+         {:gens [(jepsen.generator.OnThreads
+                  {:f #{:nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__9167
+                                           "0x5e05064b"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__9167@5e05064b"],
+                   :gen nil})
+                 (jepsen.generator.OnThreads
+                  {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__9167
+                                           "0x527e6bd3"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__9167@527e6bd3"],
+                   :gen (jepsen.generator.Stagger
+                         {:dt 400000000,
+                          :next-time nil,
+                          :gen (jepsen.generator.EachThread
+                                {:fresh-gen #object[maelstrom.workload.echo$workload$fn__16882
+                                                    "0x4867e76b"
+                                                    "maelstrom.workload.echo$workload$fn__16882@4867e76b"],
+                                 :context-filters #object[clojure.core$promise$reify__8591
+                                                          "0x6ba3eee9"
+                                                          {:status :pending,
+                                                           :val nil}],
+                                 :gens {}})})})]})})
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15254
+         "0x1d628a88"
+         "maelstrom.net$jepsen_os$reify__15254@1d628a88"]
+ :time-limit 10
+ :workload :echo
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+2026-04-04 16:03:57,623{GMT}	INFO	[jepsen node n0] maelstrom.net: Starting Maelstrom network
+2026-04-04 16:03:57,624{GMT}	INFO	[jepsen test runner] jepsen.db: Tearing down DB
+2026-04-04 16:03:57,627{GMT}	INFO	[jepsen test runner] jepsen.db: Setting up DB
+2026-04-04 16:03:57,629{GMT}	INFO	[jepsen node n0] maelstrom.service: Starting services: (lin-kv lin-tso lww-kv seq-kv)
+2026-04-04 16:03:57,631{GMT}	INFO	[jepsen node n0] maelstrom.db: Setting up n0
+2026-04-04 16:03:57,632{GMT}	INFO	[jepsen node n0] maelstrom.process: launching /Users/johnglen.siy/go/bin/maelstrom-echo []
+2026-04-04 16:03:58,059{GMT}	INFO	[jepsen test runner] jepsen.core: Relative time begins now
+2026-04-04 16:03:58,081{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 102"
+2026-04-04 16:03:58,108{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 102", :in_reply_to 1, :msg_id 1, :type "echo_ok"}
+2026-04-04 16:03:58,208{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 58"
+2026-04-04 16:03:58,211{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 58", :in_reply_to 2, :msg_id 2, :type "echo_ok"}
+2026-04-04 16:03:58,550{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 24"
+2026-04-04 16:03:58,552{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 24", :in_reply_to 3, :msg_id 3, :type "echo_ok"}
+2026-04-04 16:03:58,735{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 49"
+2026-04-04 16:03:58,739{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 49", :in_reply_to 4, :msg_id 4, :type "echo_ok"}
+2026-04-04 16:03:58,774{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 81"
+2026-04-04 16:03:58,787{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 81", :in_reply_to 5, :msg_id 5, :type "echo_ok"}
+2026-04-04 16:03:59,162{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 120"
+2026-04-04 16:03:59,165{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 120", :in_reply_to 6, :msg_id 6, :type "echo_ok"}
+2026-04-04 16:03:59,551{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 29"
+2026-04-04 16:03:59,553{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 29", :in_reply_to 7, :msg_id 7, :type "echo_ok"}
+2026-04-04 16:03:59,807{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 119"
+2026-04-04 16:03:59,809{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 119", :in_reply_to 8, :msg_id 8, :type "echo_ok"}
+2026-04-04 16:03:59,862{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 36"
+2026-04-04 16:03:59,866{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 36", :in_reply_to 9, :msg_id 9, :type "echo_ok"}
+2026-04-04 16:04:00,247{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 62"
+2026-04-04 16:04:00,249{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 62", :in_reply_to 10, :msg_id 10, :type "echo_ok"}
+2026-04-04 16:04:00,634{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 107"
+2026-04-04 16:04:00,637{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 107", :in_reply_to 11, :msg_id 11, :type "echo_ok"}
+2026-04-04 16:04:00,757{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 99"
+2026-04-04 16:04:00,758{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 99", :in_reply_to 12, :msg_id 12, :type "echo_ok"}
+2026-04-04 16:04:00,805{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 21"
+2026-04-04 16:04:00,809{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 21", :in_reply_to 13, :msg_id 13, :type "echo_ok"}
+2026-04-04 16:04:00,927{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 59"
+2026-04-04 16:04:00,929{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 59", :in_reply_to 14, :msg_id 14, :type "echo_ok"}
+2026-04-04 16:04:01,179{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 80"
+2026-04-04 16:04:01,182{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 80", :in_reply_to 15, :msg_id 15, :type "echo_ok"}
+2026-04-04 16:04:01,402{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 86"
+2026-04-04 16:04:01,403{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 86", :in_reply_to 16, :msg_id 16, :type "echo_ok"}
+2026-04-04 16:04:01,479{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 57"
+2026-04-04 16:04:01,481{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 57", :in_reply_to 17, :msg_id 17, :type "echo_ok"}
+2026-04-04 16:04:01,520{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 79"
+2026-04-04 16:04:01,521{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 79", :in_reply_to 18, :msg_id 18, :type "echo_ok"}
+2026-04-04 16:04:01,573{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 96"
+2026-04-04 16:04:01,577{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 96", :in_reply_to 19, :msg_id 19, :type "echo_ok"}
+2026-04-04 16:04:01,940{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 78"
+2026-04-04 16:04:01,943{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 78", :in_reply_to 20, :msg_id 20, :type "echo_ok"}
+2026-04-04 16:04:02,012{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 73"
+2026-04-04 16:04:02,014{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 73", :in_reply_to 21, :msg_id 21, :type "echo_ok"}
+2026-04-04 16:04:02,174{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 56"
+2026-04-04 16:04:02,183{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 56", :in_reply_to 22, :msg_id 22, :type "echo_ok"}
+2026-04-04 16:04:02,309{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 7"
+2026-04-04 16:04:02,310{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 7", :in_reply_to 23, :msg_id 23, :type "echo_ok"}
+2026-04-04 16:04:02,576{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 25"
+2026-04-04 16:04:02,579{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 25", :in_reply_to 24, :msg_id 24, :type "echo_ok"}
+2026-04-04 16:04:02,685{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 41"
+2026-04-04 16:04:02,688{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 41", :in_reply_to 25, :msg_id 25, :type "echo_ok"}
+2026-04-04 16:04:03,044{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 49"
+2026-04-04 16:04:03,046{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 49", :in_reply_to 26, :msg_id 26, :type "echo_ok"}
+2026-04-04 16:04:03,176{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 16"
+2026-04-04 16:04:03,177{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 16", :in_reply_to 27, :msg_id 27, :type "echo_ok"}
+2026-04-04 16:04:03,400{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 105"
+2026-04-04 16:04:03,405{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 105", :in_reply_to 28, :msg_id 28, :type "echo_ok"}
+2026-04-04 16:04:03,610{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 75"
+2026-04-04 16:04:03,614{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 75", :in_reply_to 29, :msg_id 29, :type "echo_ok"}
+2026-04-04 16:04:03,835{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 65"
+2026-04-04 16:04:03,838{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 65", :in_reply_to 30, :msg_id 30, :type "echo_ok"}
+2026-04-04 16:04:04,040{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 81"
+2026-04-04 16:04:04,049{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 81", :in_reply_to 31, :msg_id 31, :type "echo_ok"}
+2026-04-04 16:04:04,369{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 81"
+2026-04-04 16:04:04,373{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 81", :in_reply_to 32, :msg_id 32, :type "echo_ok"}
+2026-04-04 16:04:04,690{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 20"
+2026-04-04 16:04:04,692{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 20", :in_reply_to 33, :msg_id 33, :type "echo_ok"}
+2026-04-04 16:04:04,836{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 127"
+2026-04-04 16:04:04,838{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 127", :in_reply_to 34, :msg_id 34, :type "echo_ok"}
+2026-04-04 16:04:05,069{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 18"
+2026-04-04 16:04:05,073{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 18", :in_reply_to 35, :msg_id 35, :type "echo_ok"}
+2026-04-04 16:04:05,415{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 53"
+2026-04-04 16:04:05,417{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 53", :in_reply_to 36, :msg_id 36, :type "echo_ok"}
+2026-04-04 16:04:05,621{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 12"
+2026-04-04 16:04:05,623{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 12", :in_reply_to 37, :msg_id 37, :type "echo_ok"}
+2026-04-04 16:04:05,882{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 76"
+2026-04-04 16:04:05,885{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 76", :in_reply_to 38, :msg_id 38, :type "echo_ok"}
+2026-04-04 16:04:05,959{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 73"
+2026-04-04 16:04:05,961{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 73", :in_reply_to 39, :msg_id 39, :type "echo_ok"}
+2026-04-04 16:04:06,054{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 15"
+2026-04-04 16:04:06,056{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 15", :in_reply_to 40, :msg_id 40, :type "echo_ok"}
+2026-04-04 16:04:06,174{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 71"
+2026-04-04 16:04:06,175{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 71", :in_reply_to 41, :msg_id 41, :type "echo_ok"}
+2026-04-04 16:04:06,373{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 23"
+2026-04-04 16:04:06,374{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 23", :in_reply_to 42, :msg_id 42, :type "echo_ok"}
+2026-04-04 16:04:06,563{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 84"
+2026-04-04 16:04:06,564{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 84", :in_reply_to 43, :msg_id 43, :type "echo_ok"}
+2026-04-04 16:04:06,750{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 92"
+2026-04-04 16:04:06,752{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 92", :in_reply_to 44, :msg_id 44, :type "echo_ok"}
+2026-04-04 16:04:06,966{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 24"
+2026-04-04 16:04:06,967{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 24", :in_reply_to 45, :msg_id 45, :type "echo_ok"}
+2026-04-04 16:04:07,180{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 78"
+2026-04-04 16:04:07,182{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 78", :in_reply_to 46, :msg_id 46, :type "echo_ok"}
+2026-04-04 16:04:07,311{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 37"
+2026-04-04 16:04:07,313{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 37", :in_reply_to 47, :msg_id 47, :type "echo_ok"}
+2026-04-04 16:04:07,396{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 45"
+2026-04-04 16:04:07,398{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 45", :in_reply_to 48, :msg_id 48, :type "echo_ok"}
+2026-04-04 16:04:07,472{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 39"
+2026-04-04 16:04:07,477{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 39", :in_reply_to 49, :msg_id 49, :type "echo_ok"}
+2026-04-04 16:04:07,764{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 102"
+2026-04-04 16:04:07,766{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 102", :in_reply_to 50, :msg_id 50, :type "echo_ok"}
+2026-04-04 16:04:07,884{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:echo	"Please echo 71"
+2026-04-04 16:04:07,885{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:echo	{:echo "Please echo 71", :in_reply_to 51, :msg_id 51, :type "echo_ok"}
+2026-04-04 16:04:07,925{GMT}	INFO	[jepsen test runner] jepsen.core: Run complete, writing
+2026-04-04 16:04:08,011{GMT}	INFO	[jepsen node n0] maelstrom.db: Tearing down n0
+2026-04-04 16:04:09,665{GMT}	INFO	[jepsen node n0] maelstrom.net: Shutting down Maelstrom network
+2026-04-04 16:04:09,666{GMT}	INFO	[jepsen test runner] jepsen.core: Analyzing...
+2026-04-04 16:04:28,799{GMT}	INFO	[jepsen test runner] jepsen.core: Analysis complete
+2026-04-04 16:04:28,825{GMT}	INFO	[jepsen results] jepsen.store: Wrote /Users/johnglen.siy/maelstrom-echo/store/echo/20260404T160355.861-0700/results.edn
+2026-04-04 16:04:29,053{GMT}	INFO	[jepsen test runner] jepsen.core: {:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 51,
+         :ok-count 51,
+         :fail-count 0,
+         :info-count 0,
+         :by-f {:echo {:valid? true,
+                       :count 51,
+                       :ok-count 51,
+                       :fail-count 0,
+                       :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 1.0},
+ :net {:all {:send-count 104,
+             :recv-count 104,
+             :msg-count 104,
+             :msgs-per-op 2.0392158},
+       :clients {:send-count 104, :recv-count 104, :msg-count 104},
+       :servers {:send-count 0,
+                 :recv-count 0,
+                 :msg-count 0,
+                 :msgs-per-op 0.0},
+       :valid? true},
+ :workload {:valid? true, :errors ()},
+ :valid? true}
+
+
+Everything looks good! ヽ(‘ー`)ノ

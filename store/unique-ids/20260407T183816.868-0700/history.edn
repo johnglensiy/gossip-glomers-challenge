@@ -1,0 +1,40 @@
+{:index 0, :time 15758342, :type :info, :process :nemesis, :f :start-partition, :value :majority}
+{:index 1, :time 21623875, :type :invoke, :process 1, :f :generate, :value nil}
+{:index 2, :time 23999535, :type :invoke, :process 2, :f :generate, :value nil}
+{:index 3, :time 24359675, :type :invoke, :process 0, :f :generate, :value nil}
+{:index 4, :time 48704196, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n0" #{"n2" "n1"}, "n2" #{"n0"}, "n1" #{"n0"}}]}
+{:index 5, :time 5046612433, :type :info, :process 2, :f :generate, :value nil, :error :net-timeout}
+{:index 6, :time 5046823855, :type :invoke, :process 5, :f :generate, :value nil}
+{:index 7, :time 5047986124, :type :info, :process 1, :f :generate, :value nil, :error :net-timeout}
+{:index 8, :time 5048200457, :type :invoke, :process 4, :f :generate, :value nil}
+{:index 9, :time 5048728094, :type :info, :process 0, :f :generate, :value nil, :error :net-timeout}
+{:index 10, :time 5050345929, :type :invoke, :process 3, :f :generate, :value nil}
+{:index 11, :time 10051012079, :type :info, :process 5, :f :generate, :value nil, :error :net-timeout}
+{:index 12, :time 10051200710, :type :invoke, :process 8, :f :generate, :value nil}
+{:index 13, :time 10056909359, :type :info, :process 4, :f :generate, :value nil, :error :net-timeout}
+{:index 14, :time 10057114157, :type :info, :process 3, :f :generate, :value nil, :error :net-timeout}
+{:index 15, :time 10057189227, :type :invoke, :process 6, :f :generate, :value nil}
+{:index 16, :time 10063384065, :type :invoke, :process 7, :f :generate, :value nil}
+{:index 17, :time 13732656152, :type :info, :process :nemesis, :f :stop-partition, :value nil}
+{:index 18, :time 13734096265, :type :info, :process :nemesis, :f :stop-partition, :value :network-healed}
+{:index 19, :time 15054511210, :type :info, :process 8, :f :generate, :value nil, :error :net-timeout}
+{:index 20, :time 15054672244, :type :invoke, :process 11, :f :generate, :value nil}
+{:index 21, :time 15067336183, :type :info, :process 6, :f :generate, :value nil, :error :net-timeout}
+{:index 22, :time 15067610545, :type :info, :process 7, :f :generate, :value nil, :error :net-timeout}
+{:index 23, :time 15067675902, :type :invoke, :process 9, :f :generate, :value nil}
+{:index 24, :time 15068976261, :type :invoke, :process 10, :f :generate, :value nil}
+{:index 25, :time 20060096618, :type :info, :process 11, :f :generate, :value nil, :error :net-timeout}
+{:index 26, :time 20060209996, :type :invoke, :process 14, :f :generate, :value nil}
+{:index 27, :time 20071789231, :type :info, :process 9, :f :generate, :value nil, :error :net-timeout}
+{:index 28, :time 20072056573, :type :info, :process 10, :f :generate, :value nil, :error :net-timeout}
+{:index 29, :time 20072164160, :type :invoke, :process 12, :f :generate, :value nil}
+{:index 30, :time 20073898484, :type :invoke, :process 13, :f :generate, :value nil}
+{:index 31, :time 25061487668, :type :info, :process 14, :f :generate, :value nil, :error :net-timeout}
+{:index 32, :time 25061597899, :type :invoke, :process 17, :f :generate, :value nil}
+{:index 33, :time 25077690683, :type :info, :process 13, :f :generate, :value nil, :error :net-timeout}
+{:index 34, :time 25077879168, :type :info, :process 12, :f :generate, :value nil, :error :net-timeout}
+{:index 35, :time 25078093577, :type :invoke, :process 15, :f :generate, :value nil}
+{:index 36, :time 25080602273, :type :invoke, :process 16, :f :generate, :value nil}
+{:index 37, :time 30066128911, :type :info, :process 17, :f :generate, :value nil, :error :net-timeout}
+{:index 38, :time 30083474091, :type :info, :process 15, :f :generate, :value nil, :error :net-timeout}
+{:index 39, :time 30085147427, :type :info, :process 16, :f :generate, :value nil, :error :net-timeout}

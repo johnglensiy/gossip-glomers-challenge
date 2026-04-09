@@ -1,0 +1,46 @@
+{:index 0, :time 14641491, :type :info, :process :nemesis, :f :start-partition, :value :majority}
+{:index 1, :time 19058362, :type :invoke, :process 1, :f :generate, :value nil}
+{:index 2, :time 21499407, :type :invoke, :process 2, :f :generate, :value nil}
+{:index 3, :time 22802490, :type :invoke, :process 0, :f :generate, :value nil}
+{:index 4, :time 43658311, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n1" #{"n2" "n0"}, "n2" #{"n1"}, "n0" #{"n1"}}]}
+{:index 5, :time 5047307984, :type :info, :process 2, :f :generate, :value nil, :error :net-timeout}
+{:index 6, :time 5047584801, :type :info, :process 0, :f :generate, :value nil, :error :net-timeout}
+{:index 7, :time 5047671910, :type :info, :process 1, :f :generate, :value nil, :error :net-timeout}
+{:index 8, :time 5047714019, :type :invoke, :process 3, :f :generate, :value nil}
+{:index 9, :time 5050257614, :type :invoke, :process 4, :f :generate, :value nil}
+{:index 10, :time 5051806391, :type :invoke, :process 5, :f :generate, :value nil}
+{:index 11, :time 6871006145, :type :info, :process :nemesis, :f :stop-partition, :value nil}
+{:index 12, :time 6873810196, :type :info, :process :nemesis, :f :stop-partition, :value :network-healed}
+{:index 13, :time 10050465448, :type :info, :process 3, :f :generate, :value nil, :error :net-timeout}
+{:index 14, :time 10050606761, :type :invoke, :process 6, :f :generate, :value nil}
+{:index 15, :time 10053719693, :type :info, :process 4, :f :generate, :value nil, :error :net-timeout}
+{:index 16, :time 10053842352, :type :info, :process 5, :f :generate, :value nil, :error :net-timeout}
+{:index 17, :time 10053926303, :type :invoke, :process 7, :f :generate, :value nil}
+{:index 18, :time 10055663864, :type :invoke, :process 8, :f :generate, :value nil}
+{:index 19, :time 12050382346, :type :info, :process :nemesis, :f :start-partition, :value :majorities-ring}
+{:index 20, :time 12053258718, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n1" #{"n2"}, "n2" #{"n0"}, "n0" #{"n1"}}]}
+{:index 21, :time 15053270654, :type :info, :process 6, :f :generate, :value nil, :error :net-timeout}
+{:index 22, :time 15053403766, :type :invoke, :process 9, :f :generate, :value nil}
+{:index 23, :time 15056325670, :type :info, :process 7, :f :generate, :value nil, :error :net-timeout}
+{:index 24, :time 15056453785, :type :invoke, :process 10, :f :generate, :value nil}
+{:index 25, :time 15057155174, :type :info, :process 8, :f :generate, :value nil, :error :net-timeout}
+{:index 26, :time 15057756328, :type :invoke, :process 11, :f :generate, :value nil}
+{:index 27, :time 20058931605, :type :info, :process 9, :f :generate, :value nil, :error :net-timeout}
+{:index 28, :time 20059070235, :type :info, :process 10, :f :generate, :value nil, :error :net-timeout}
+{:index 29, :time 20059128406, :type :invoke, :process 12, :f :generate, :value nil}
+{:index 30, :time 20060302739, :type :invoke, :process 13, :f :generate, :value nil}
+{:index 31, :time 20062701947, :type :info, :process 11, :f :generate, :value nil, :error :net-timeout}
+{:index 32, :time 20062815111, :type :invoke, :process 14, :f :generate, :value nil}
+{:index 33, :time 24235099391, :type :info, :process :nemesis, :f :stop-partition, :value nil}
+{:index 34, :time 24235970958, :type :info, :process :nemesis, :f :stop-partition, :value :network-healed}
+{:index 35, :time 25063229771, :type :info, :process 12, :f :generate, :value nil, :error :net-timeout}
+{:index 36, :time 25065275172, :type :info, :process 14, :f :generate, :value nil, :error :net-timeout}
+{:index 37, :time 25065338015, :type :info, :process 13, :f :generate, :value nil, :error :net-timeout}
+{:index 38, :time 25065401399, :type :invoke, :process 15, :f :generate, :value nil}
+{:index 39, :time 25067431906, :type :invoke, :process 16, :f :generate, :value nil}
+{:index 40, :time 25068916489, :type :invoke, :process 17, :f :generate, :value nil}
+{:index 41, :time 27504055148, :type :info, :process :nemesis, :f :start-partition, :value :majorities-ring}
+{:index 42, :time 27506671863, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n1" #{"n0"}, "n0" #{"n2"}, "n2" #{"n1"}}]}
+{:index 43, :time 30070782963, :type :info, :process 17, :f :generate, :value nil, :error :net-timeout}
+{:index 44, :time 30070955243, :type :info, :process 16, :f :generate, :value nil, :error :net-timeout}
+{:index 45, :time 30071029811, :type :info, :process 15, :f :generate, :value nil, :error :net-timeout}

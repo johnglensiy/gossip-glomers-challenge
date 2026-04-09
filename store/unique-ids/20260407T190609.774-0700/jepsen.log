@@ -1,0 +1,286 @@
+2026-04-07 19:06:09,818{GMT}	INFO	[jepsen test runner] jepsen.core: Command line:
+lein run test -w unique-ids --bin /Users/johnglen.siy/go/bin/maelstrom-unique-ids --time-limit 30 --rate 1000 --node-count 3 --availability total --nemesis partition
+2026-04-07 19:06:09,902{GMT}	INFO	[jepsen test runner] jepsen.core: Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 3
+ :availability :total
+ :max-txn-length 4
+ :concurrency 3
+ :db
+ #object[maelstrom.db$db$reify__16142
+         "0x4a1b710"
+         "maelstrom.db$db$reify__16142@4a1b710"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "unique-ids"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x6f67312d" "2026-04-07T19:06:09.774-07:00"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15251
+         "0x178cfe5e"
+         "maelstrom.net$jepsen_net$reify__15251@178cfe5e"]
+ :client
+ #object[maelstrom.workload.unique_ids$client$reify__20074
+         "0x71bb6009"
+         "maelstrom.workload.unique_ids$client$reify__20074@71bb6009"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x2f8cb4c9"
+         "java.util.concurrent.CyclicBarrier@2f8cb4c9"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 1000.0
+ :checker
+ #object[jepsen.checker$compose$reify__11881
+         "0x7934164c"
+         "jepsen.checker$compose$reify__11881@7934164c"]
+ :argv
+ ("test"
+  "-w"
+  "unique-ids"
+  "--bin"
+  "/Users/johnglen.siy/go/bin/maelstrom-unique-ids"
+  "--time-limit"
+  "30"
+  "--rate"
+  "1000"
+  "--node-count"
+  "3"
+  "--availability"
+  "total"
+  "--nemesis"
+  "partition")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16416@93a793a"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16397@232bfb3c"]})
+ :nodes ["n0" "n1" "n2"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "/Users/johnglen.siy/go/bin/maelstrom-unique-ids"
+ :generator
+ (jepsen.generator.TimeLimit
+  {:limit 30000000000,
+   :cutoff nil,
+   :gen (jepsen.generator.Any
+         {:gens [(jepsen.generator.OnThreads
+                  {:f #{:nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__9167
+                                           "0x623dc959"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__9167@623dc959"],
+                   :gen (jepsen.generator.Stagger
+                         {:dt 20000000000,
+                          :next-time nil,
+                          :gen (jepsen.generator.FlipFlop
+                                {:gens [#object[jepsen.nemesis.combined$partition_package$start__16420
+                                                "0x7aac05e2"
+                                                "jepsen.nemesis.combined$partition_package$start__16420@7aac05e2"]
+                                        ({:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         {:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         {:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         {:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         {:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         {:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         {:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         {:type :info,
+                                          :f :stop-partition,
+                                          :value nil}
+                                         ...)],
+                                 :i 0})})})
+                 (jepsen.generator.OnThreads
+                  {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__9167
+                                           "0x5e05064b"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__9167@5e05064b"],
+                   :gen (jepsen.generator.Stagger
+                         {:dt 2000000,
+                          :next-time nil,
+                          :gen (jepsen.generator.Repeat
+                                {:remaining -1, :gen {:f :generate}})})})]})})
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15254
+         "0x527e6bd3"
+         "maelstrom.net$jepsen_os$reify__15254@527e6bd3"]
+ :time-limit 30
+ :workload :unique-ids
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+2026-04-07 19:06:12,130{GMT}	INFO	[jepsen node n0] maelstrom.net: Starting Maelstrom network
+2026-04-07 19:06:12,132{GMT}	INFO	[jepsen test runner] jepsen.db: Tearing down DB
+2026-04-07 19:06:12,135{GMT}	INFO	[jepsen test runner] jepsen.db: Setting up DB
+2026-04-07 19:06:12,135{GMT}	INFO	[jepsen node n2] maelstrom.db: Setting up n2
+2026-04-07 19:06:12,135{GMT}	INFO	[jepsen node n1] maelstrom.db: Setting up n1
+2026-04-07 19:06:12,136{GMT}	INFO	[jepsen node n1] maelstrom.process: launching /Users/johnglen.siy/go/bin/maelstrom-unique-ids []
+2026-04-07 19:06:12,136{GMT}	INFO	[jepsen node n2] maelstrom.process: launching /Users/johnglen.siy/go/bin/maelstrom-unique-ids []
+2026-04-07 19:06:12,138{GMT}	INFO	[jepsen node n0] maelstrom.service: Starting services: (lin-kv lin-tso lww-kv seq-kv)
+2026-04-07 19:06:12,143{GMT}	INFO	[jepsen node n0] maelstrom.db: Setting up n0
+2026-04-07 19:06:12,144{GMT}	INFO	[jepsen node n0] maelstrom.process: launching /Users/johnglen.siy/go/bin/maelstrom-unique-ids []
+2026-04-07 19:06:12,201{GMT}	INFO	[jepsen test runner] jepsen.core: Relative time begins now
+2026-04-07 19:06:12,220{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:generate	nil
+2026-04-07 19:06:12,220{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	:minority-third
+2026-04-07 19:06:12,220{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:generate	nil
+2026-04-07 19:06:12,223{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:generate	nil
+2026-04-07 19:06:12,226{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	[:isolated {"n2" #{}, "n1" #{}, "n0" #{}}]
+2026-04-07 19:06:12,227{GMT}	WARN	[n2 stdout] maelstrom.process: Error!
+clojure.lang.ExceptionInfo: Node n2 printed a line to STDOUT which was not well-formed JSON:
+map[msg_id:1 type:generate]
+Did you mean to encode this line as JSON? Or was this line intended for STDERR? See doc/protocol.md for more guidance.
+	at slingshot.support$stack_trace.invoke(support.clj:201)
+	at maelstrom.process$parse_msg$fn__15856.invoke(process.clj:47)
+	at maelstrom.process$parse_msg.invokeStatic(process.clj:45)
+	at maelstrom.process$parse_msg.invoke(process.clj:35)
+	at maelstrom.process$stdout_thread$fn__15878$fn__15879$fn__15881.invoke(process.clj:146)
+	at maelstrom.process$stdout_thread$fn__15878$fn__15879.invoke(process.clj:146)
+	at maelstrom.process$stdout_thread$fn__15878.invoke(process.clj:140)
+	at clojure.core$binding_conveyor_fn$fn__5823.invoke(core.clj:2047)
+	at clojure.lang.AFn.call(AFn.java:18)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-04-07 19:06:12,227{GMT}	WARN	[n0 stdout] maelstrom.process: Error!
+clojure.lang.ExceptionInfo: Node n0 printed a line to STDOUT which was not well-formed JSON:
+map[msg_id:1 type:generate]
+Did you mean to encode this line as JSON? Or was this line intended for STDERR? See doc/protocol.md for more guidance.
+	at slingshot.support$stack_trace.invoke(support.clj:201)
+	at maelstrom.process$parse_msg$fn__15856.invoke(process.clj:47)
+	at maelstrom.process$parse_msg.invokeStatic(process.clj:45)
+	at maelstrom.process$parse_msg.invoke(process.clj:35)
+	at maelstrom.process$stdout_thread$fn__15878$fn__15879$fn__15881.invoke(process.clj:146)
+	at maelstrom.process$stdout_thread$fn__15878$fn__15879.invoke(process.clj:146)
+	at maelstrom.process$stdout_thread$fn__15878.invoke(process.clj:140)
+	at clojure.core$binding_conveyor_fn$fn__5823.invoke(core.clj:2047)
+	at clojure.lang.AFn.call(AFn.java:18)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-04-07 19:06:12,227{GMT}	WARN	[n1 stdout] maelstrom.process: Error!
+clojure.lang.ExceptionInfo: Node n1 printed a line to STDOUT which was not well-formed JSON:
+map[msg_id:1 type:generate]
+Did you mean to encode this line as JSON? Or was this line intended for STDERR? See doc/protocol.md for more guidance.
+	at slingshot.support$stack_trace.invoke(support.clj:201)
+	at maelstrom.process$parse_msg$fn__15856.invoke(process.clj:47)
+	at maelstrom.process$parse_msg.invokeStatic(process.clj:45)
+	at maelstrom.process$parse_msg.invoke(process.clj:35)
+	at maelstrom.process$stdout_thread$fn__15878$fn__15879$fn__15881.invoke(process.clj:146)
+	at maelstrom.process$stdout_thread$fn__15878$fn__15879.invoke(process.clj:146)
+	at maelstrom.process$stdout_thread$fn__15878.invoke(process.clj:140)
+	at clojure.core$binding_conveyor_fn$fn__5823.invoke(core.clj:2047)
+	at clojure.lang.AFn.call(AFn.java:18)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-04-07 19:06:17,225{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:17,224{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:17,224{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:17,226{GMT}	INFO	[jepsen worker 0] jepsen.util: 3	:invoke	:generate	nil
+2026-04-07 19:06:17,227{GMT}	INFO	[jepsen worker 1] jepsen.util: 4	:invoke	:generate	nil
+2026-04-07 19:06:17,229{GMT}	INFO	[jepsen worker 2] jepsen.util: 5	:invoke	:generate	nil
+2026-04-07 19:06:22,230{GMT}	INFO	[jepsen worker 2] jepsen.util: 5	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:22,231{GMT}	INFO	[jepsen worker 0] jepsen.util: 3	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:22,230{GMT}	INFO	[jepsen worker 1] jepsen.util: 4	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:22,232{GMT}	INFO	[jepsen worker 0] jepsen.util: 6	:invoke	:generate	nil
+2026-04-07 19:06:22,233{GMT}	INFO	[jepsen worker 1] jepsen.util: 7	:invoke	:generate	nil
+2026-04-07 19:06:22,235{GMT}	INFO	[jepsen worker 2] jepsen.util: 8	:invoke	:generate	nil
+2026-04-07 19:06:27,237{GMT}	INFO	[jepsen worker 1] jepsen.util: 7	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:27,237{GMT}	INFO	[jepsen worker 2] jepsen.util: 8	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:27,237{GMT}	INFO	[jepsen worker 0] jepsen.util: 6	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:27,237{GMT}	INFO	[jepsen worker 2] jepsen.util: 11	:invoke	:generate	nil
+2026-04-07 19:06:27,239{GMT}	INFO	[jepsen worker 0] jepsen.util: 9	:invoke	:generate	nil
+2026-04-07 19:06:27,239{GMT}	INFO	[jepsen worker 1] jepsen.util: 10	:invoke	:generate	nil
+2026-04-07 19:06:31,512{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	nil
+2026-04-07 19:06:31,512{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	:network-healed
+2026-04-07 19:06:32,241{GMT}	INFO	[jepsen worker 2] jepsen.util: 11	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:32,241{GMT}	INFO	[jepsen worker 1] jepsen.util: 10	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:32,241{GMT}	INFO	[jepsen worker 0] jepsen.util: 9	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:32,242{GMT}	INFO	[jepsen worker 2] jepsen.util: 14	:invoke	:generate	nil
+2026-04-07 19:06:32,242{GMT}	INFO	[jepsen worker 0] jepsen.util: 12	:invoke	:generate	nil
+2026-04-07 19:06:32,243{GMT}	INFO	[jepsen worker 1] jepsen.util: 13	:invoke	:generate	nil
+2026-04-07 19:06:37,244{GMT}	INFO	[jepsen worker 2] jepsen.util: 14	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:37,244{GMT}	INFO	[jepsen worker 0] jepsen.util: 12	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:37,244{GMT}	INFO	[jepsen worker 1] jepsen.util: 13	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:37,244{GMT}	INFO	[jepsen worker 1] jepsen.util: 16	:invoke	:generate	nil
+2026-04-07 19:06:37,245{GMT}	INFO	[jepsen worker 2] jepsen.util: 17	:invoke	:generate	nil
+2026-04-07 19:06:37,245{GMT}	INFO	[jepsen worker 0] jepsen.util: 15	:invoke	:generate	nil
+2026-04-07 19:06:42,249{GMT}	INFO	[jepsen worker 0] jepsen.util: 15	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:42,249{GMT}	INFO	[jepsen worker 1] jepsen.util: 16	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:42,249{GMT}	INFO	[jepsen worker 2] jepsen.util: 17	:info	:generate	nil	:net-timeout
+2026-04-07 19:06:42,363{GMT}	INFO	[jepsen test runner] jepsen.core: Run complete, writing
+2026-04-07 19:06:42,438{GMT}	INFO	[jepsen node n0] maelstrom.db: Tearing down n0
+2026-04-07 19:06:42,438{GMT}	INFO	[jepsen node n2] maelstrom.db: Tearing down n2
+2026-04-07 19:06:42,438{GMT}	INFO	[jepsen node n1] maelstrom.db: Tearing down n1
+2026-04-07 19:06:44,243{GMT}	INFO	[jepsen node n0] maelstrom.net: Shutting down Maelstrom network
+2026-04-07 19:06:44,246{GMT}	INFO	[jepsen test runner] jepsen.core: Analyzing...
+2026-04-07 19:06:44,775{GMT}	INFO	[jepsen test runner] jepsen.core: Analysis complete
+2026-04-07 19:06:44,874{GMT}	INFO	[jepsen results] jepsen.store: Wrote /Users/johnglen.siy/maelstrom-echo/store/unique-ids/20260407T190609.774-0700/results.edn
+2026-04-07 19:06:44,949{GMT}	INFO	[jepsen test runner] jepsen.core: {:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? false,
+         :count 18,
+         :ok-count 0,
+         :fail-count 0,
+         :info-count 18,
+         :by-f {:generate {:valid? false,
+                           :count 18,
+                           :ok-count 0,
+                           :fail-count 0,
+                           :info-count 18}}},
+ :availability {:valid? false, :ok-fraction 0.0},
+ :net {:all {:send-count 24,
+             :recv-count 24,
+             :msg-count 24,
+             :msgs-per-op 1.3333334},
+       :clients {:send-count 24, :recv-count 24, :msg-count 24},
+       :servers {:send-count 0,
+                 :recv-count 0,
+                 :msg-count 0,
+                 :msgs-per-op 0.0},
+       :valid? true},
+ :workload {:valid? true,
+            :attempted-count 18,
+            :acknowledged-count 0,
+            :duplicated-count 0,
+            :duplicated {},
+            :range [nil nil]},
+ :valid? false}
+
+
+Analysis invalid! (ﾉಥ益ಥ）ﾉ ┻━┻

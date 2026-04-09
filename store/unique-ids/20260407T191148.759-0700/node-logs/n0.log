@@ -1,0 +1,15 @@
+2026/04/07 19:11:50 Received {c0 n0 {"type":"init","node_id":"n0","node_ids":["n0","n1","n2"],"msg_id":1}}
+2026/04/07 19:11:50 Node n0 initialized
+2026/04/07 19:11:50 Sent {"src":"n0","dest":"c0","body":{"in_reply_to":1,"type":"init_ok"}}
+2026/04/07 19:11:50 Received {c8 n0 {"type":"generate","msg_id":1}}
+2026/04/07 19:11:50 Sent {"src":"n0","dest":"c8","body":{"id":"n0-0","in_reply_to":1,"msg_id":1,"type":"generate_ok"}}
+2026/04/07 19:11:55 Received {c8 n0 {"type":"generate","msg_id":2}}
+2026/04/07 19:11:55 Sent {"src":"n0","dest":"c8","body":{"id":"n0-1","in_reply_to":2,"msg_id":2,"type":"generate_ok"}}
+2026/04/07 19:12:00 Received {c8 n0 {"type":"generate","msg_id":3}}
+2026/04/07 19:12:00 Sent {"src":"n0","dest":"c8","body":{"id":"n0-2","in_reply_to":3,"msg_id":3,"type":"generate_ok"}}
+2026/04/07 19:12:05 Received {c8 n0 {"type":"generate","msg_id":4}}
+2026/04/07 19:12:05 Sent {"src":"n0","dest":"c8","body":{"id":"n0-3","in_reply_to":4,"msg_id":4,"type":"generate_ok"}}
+2026/04/07 19:12:10 Received {c8 n0 {"type":"generate","msg_id":5}}
+2026/04/07 19:12:10 Sent {"src":"n0","dest":"c8","body":{"id":"n0-4","in_reply_to":5,"msg_id":5,"type":"generate_ok"}}
+2026/04/07 19:12:15 Received {c8 n0 {"type":"generate","msg_id":6}}
+2026/04/07 19:12:15 Sent {"src":"n0","dest":"c8","body":{"id":"n0-5","in_reply_to":6,"msg_id":6,"type":"generate_ok"}}
