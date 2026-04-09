@@ -1,5 +1,0 @@
-2026/04/08 12:51:34 Received {c0 n0 {"type":"init","node_id":"n0","node_ids":["n0"],"msg_id":1}}
-2026/04/08 12:51:34 Node n0 initialized
-2026/04/08 12:51:34 Sent {"src":"n0","dest":"c0","body":{"in_reply_to":1,"type":"init_ok"}}
-2026/04/08 12:51:34 Received {c1 n0 {"type":"topology","topology":{"n0":[]},"msg_id":1}}
-2026/04/08 12:51:34 No handler for {"id":2,"src":"c1","dest":"n0","body":{"type":"topology","topology":{"n0":[]},"msg_id":1}}
