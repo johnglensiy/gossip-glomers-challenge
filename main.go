@@ -1,10 +1,11 @@
 package main
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"log"
+	"maps"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -16,6 +17,27 @@ var counter atomic.Uint64
 var messages = map[int]struct{}{} // guaranteed unique for each message (as of 3b)
 var mu sync.Mutex
 var neighbors []string
+var batches = make(map[string]map[int]struct{})	 // neighbors -> set of messages
+
+func append_messages(vals ...int) {
+    mu.Lock()
+	defer mu.Unlock()
+    for _, v := range vals {
+		// if seen continue to next value
+		if _, ok := messages[v]; ok {
+			continue
+		}
+		messages[v] = struct{}{} 
+    }
+}
+
+func removeAcked(dest string, vals ...int) {
+	mu.Lock()
+	defer mu.Unlock()
+	for _, v := range vals {
+		delete(batches[dest], v)
+	}
+}
 
 func main() {
 	n := maelstrom.NewNode()
@@ -46,6 +68,24 @@ func main() {
 		return n.Reply(msg, body)
 	})
 
+	// handler for server to server broadcasting
+	// assumes mesh topology so every node is a neighbor
+	n.Handle("gossip", func(msg maelstrom.Message) error {
+		var body struct {
+			Vals []int `json:"vals"`
+		}
+		if err := json.Unmarshal(msg.Body, &body); err != nil {
+			return err
+		}
+
+		append_messages(body.Vals...)
+		// add values to batches (but not needed if mesh?)
+
+		// ack to sender node that values have been received
+		return n.Reply(msg, map[string]any{"type": "gossip_ok"})
+	})
+
+	// handler for pushing values to batches
 	n.Handle("broadcast", func(msg maelstrom.Message) error {
 		var body map[string]any
 		if err := json.Unmarshal(msg.Body, &body); err != nil {
@@ -53,55 +93,42 @@ func main() {
 		}
 		val := int(body["message"].(float64))
 
-		// check if msgID was seen
-		mu.Lock()
-		if _, ok := messages[val]; ok {
-			// was seen so do not broadcast
-			mu.Unlock()
-			return nil
-		}
-
-		// add to node's messages
-		messages[val] = struct{}{}
-		mu.Unlock()
-
-		delete(body, "message")
-		body["type"] = "broadcast_ok"
-
+		append_messages(val)
+		// add single value to batch since this is client to server
 		for _, dest := range neighbors {
-			if dest == msg.Src || dest == n.ID() {
-				continue
-			}
-			go func(dest string) {
-				var retry_count = 0
-				for {
-					ctx, cancel := context.WithTimeout(context.Background(), time.Second*2)
-					_, err := n.SyncRPC(ctx, dest, map[string]any{
-						"type":    "broadcast",
-						"message": val,
-					})
-					cancel()
-					if err == nil {
-						break
-					}
-					retry_count++
-					log.Printf("%s -> %s rpc failed: %v (retry #%d)", n.ID(), dest, err, retry_count)
-    				time.Sleep(100 * time.Millisecond)
-				}
-			}(dest)
-
-			// no retry
-			// n.RPC(dest,map[string]any{
-			// 	"type":    "broadcast",
-			// 	"message": val,
-			// }, func(reply maelstrom.Message) error {
-			// 	return nil // peer acked; ignore for now
-			// })
+			batches[dest][val] = struct{}{}
 		}
+
+		// for each neighbor add this message to batch
+		// for _, dest := range neighbors {
+		// 	if dest == msg.Src || dest == n.ID() {
+		// 		continue
+		// 	}
+		// 	go func(dest string) {
+		// 		var retry_count = 0
+		// 		for {
+		// 			ctx, cancel := context.WithTimeout(context.Background(), time.Second*2)
+		// 			_, err := n.SyncRPC(ctx, dest, map[string]any{
+		// 				"type":    "broadcast",
+		// 				"message": val,
+		// 			})
+		// 			cancel()
+		// 			if err == nil {
+		// 				break
+		// 			}
+		// 			retry_count++
+		// 			log.Printf("%s -> %s rpc failed: %v (retry #%d)", n.ID(), dest, err, retry_count)
+    	// 			time.Sleep(100 * time.Millisecond)
+		// 		}
+		// 	}(dest)
+		// }
 
 		// do not stop broadcasting until we've received all acks
 		// only responsible for directly adjacent neighbors
-		return n.Reply(msg, body)
+
+		return n.Reply(msg, map[string]any{
+			"type": "broadcast_ok",
+		})
 	})
 
 	n.Handle("read", func(msg maelstrom.Message) error {
@@ -132,14 +159,52 @@ func main() {
 			return err
 		}
 
+		// init neighbors and batch_vals
 		neighbors = body.Topology[n.ID()]
-		// delete(body, "Topology")
-		// body["type"] = "topology_ok"
-
+		for _, nei := range neighbors {
+			batches[nei] = map[int]struct{}{}
+		}
+		
 		return n.Reply(msg, map[string]any{
 			"type": "topology_ok",
 		})
 	})
+
+	// goroutine that flushes batch at the end of every tick calling gossip handler
+	// should be modular s.t. we can flush immediately (no batching)
+	go func() {
+		ticker := time.NewTicker(time.Millisecond*500)
+		defer ticker.Stop()
+		for range ticker.C {
+			for _, dest := range neighbors {
+				if dest == n.ID() {	
+					continue
+				}
+				
+				// RPC gossip entire batch to neighboring nodes
+				this_batch := slices.Collect(maps.Keys(batches[dest])) // cast as slice
+				err := n.RPC(dest, map[string]any{
+						"type": "gossip",
+						"vals": this_batch,
+					}, 
+					// handler that removes acked values from batch
+					func(reply maelstrom.Message) error {
+						// runs later, when nb's reply arrives
+						if err := reply.RPCError(); err != nil {
+							log.Printf("gossip to %s failed: %v", dest, err)
+							return nil // keep pending, resend next tick
+						}
+						removeAcked(dest, this_batch...)
+						return nil
+					},
+				)
+				if err != nil {
+					log.Printf("RPC to %s failed: %v", dest, err)
+				}
+			}
+		}
+	}()
+
 
 	if err := n.Run(); err != nil {
 		log.Fatal(err)
