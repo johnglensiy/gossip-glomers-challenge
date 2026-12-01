@@ -19,6 +19,8 @@ var mu sync.Mutex
 var neighbors []string
 var batches = make(map[string]map[int]struct{})	 // neighbors -> set of messages
 
+const IGNORE_TOPOLOGY = true
+
 func append_messages(vals ...int) {
     mu.Lock()
 	defer mu.Unlock()
@@ -36,7 +38,7 @@ func removeAcked(dest string, vals ...int) {
 	defer mu.Unlock()
 	for _, v := range vals {
 		delete(batches[dest], v)
-	}
+	}	
 }
 
 func main() {
@@ -95,9 +97,11 @@ func main() {
 
 		append_messages(val)
 		// add single value to batch since this is client to server
+		mu.Lock()
 		for _, dest := range neighbors {
 			batches[dest][val] = struct{}{}
 		}
+		mu.Unlock()
 
 		// for each neighbor add this message to batch
 		// for _, dest := range neighbors {
@@ -159,8 +163,15 @@ func main() {
 			return err
 		}
 
-		// init neighbors and batch_vals
-		neighbors = body.Topology[n.ID()]
+		// init neighbors
+		if IGNORE_TOPOLOGY {
+			// default to mesh topology
+			neighbors = n.NodeIDs()
+		} else {
+			neighbors = body.Topology[n.ID()]
+		}
+
+		// init batch vals
 		for _, nei := range neighbors {
 			batches[nei] = map[int]struct{}{}
 		}
@@ -173,7 +184,7 @@ func main() {
 	// goroutine that flushes batch at the end of every tick calling gossip handler
 	// should be modular s.t. we can flush immediately (no batching)
 	go func() {
-		ticker := time.NewTicker(time.Millisecond*500)
+		ticker := time.NewTicker(time.Millisecond*1000)
 		defer ticker.Stop()
 		for range ticker.C {
 			for _, dest := range neighbors {
