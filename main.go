@@ -14,7 +14,7 @@ import (
 )
 
 const IGNORE_TOPOLOGY = true
-const BATCH_THRESHOLD = 1	// max vals before triggering gossip, set to 1 to gossip value immediately
+const BATCH_THRESHOLD = 0	// max vals before triggering gossip, set to 1 to gossip value immediately
 // const MAX_VALS_RPC = 0	// max vals allowed in RPC send
 
 type server struct {
@@ -39,24 +39,83 @@ func newServer(n *maelstrom.Node) *server {
 	}
 }
 
-func (s *server) appendMessages(vals ...int) {
+func (s *server) addMessages(vals ...int) []int {
     s.mu.Lock()
 	defer s.mu.Unlock()
+	var unseen []int
     for _, v := range vals {
 		// if seen continue to next value
 		if _, ok := s.messages[v]; ok {
 			continue
 		}
+		unseen = append(unseen, v)
 		s.messages[v] = struct{}{} 
     }
+	return unseen
 }
 
-func (s *server) removeAcked(dest string, vals ...int) {
+func (s *server) addMessagesToPending(dest string, vals ...int) bool {
+	var flushEarly bool
+	for _, val := range vals {
+		s.pending[dest][val] = struct{}{}
+		if BATCH_THRESHOLD > 0 && len(s.pending[dest]) >= BATCH_THRESHOLD {
+			flushEarly = true
+		}
+	}
+	return flushEarly
+}
+
+func (s *server) removeFromUnacked(dest string, vals ...int) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for _, v := range vals {
-		delete(s.pending[dest], v)
-	}	
+		delete(s.unacked[dest], v)
+	}
+}
+
+func (s *server) flush(retry bool) {
+	// build each neighbor's batch under the lock, send after releasing it
+	toSend := make(map[string][]int)
+
+	s.mu.Lock()
+	for _, nei := range s.neighbors {
+		vals := slices.Collect(maps.Keys(s.pending[nei]))
+		if retry {
+			// also resend everything still awaiting an ack
+			vals = slices.Concat(vals, slices.Collect(maps.Keys(s.unacked[nei])))
+		}
+		if len(vals) == 0 {
+			continue
+		}
+
+		// move pending to unacked: they're about to be in flight
+		for v := range s.pending[nei] {
+			s.unacked[nei][v] = struct{}{}
+		}
+		clear(s.pending[nei])
+
+		toSend[nei] = vals
+	}
+	s.mu.Unlock()
+
+	for nei, vals := range toSend {
+		err := s.n.RPC(nei, map[string]any{
+			"type": "gossip",
+			"vals": vals,
+		},
+			// successful reply clears vals from unacked
+			func(reply maelstrom.Message) error {
+				if err := reply.RPCError(); err != nil {
+					return nil // vals stay in unacked, next tick retries
+				}
+				s.removeFromUnacked(nei, vals...)
+				return nil
+			},
+		)
+		if err != nil {
+			log.Printf("gossip to %s failed: %v", nei, err)
+		}
+	}
 }
 
 func main() {
@@ -149,23 +208,6 @@ func main() {
 		})
 	})
 
-	// handler for server to server broadcasting
-	// assumes mesh topology so every node is a neighbor
-	n.Handle("gossip", func(msg maelstrom.Message) error {
-		var body struct {
-			Vals []int `json:"vals"`
-		}
-		if err := json.Unmarshal(msg.Body, &body); err != nil {
-			return err
-		}
-
-		s.appendMessages(body.Vals...)
-		// add values to pending (but not needed if mesh?)
-
-		// ack to sender node that values have been received
-		return n.Reply(msg, map[string]any{"type": "gossip_ok"})
-	})
-
 	// handler for pushing values to pending
 	n.Handle("broadcast", func(msg maelstrom.Message) error {
 		var body map[string]any
@@ -174,11 +216,21 @@ func main() {
 		}
 		val := int(body["message"].(float64))
 
-		s.appendMessages(val)
+		s.addMessages(val)
 		// add single value to batches since this is client to server
 		s.mu.Lock()
+		var flushEarly bool
 		for _, dest := range s.neighbors {
-			s.pending[dest][val] = struct{}{}
+			if s.addMessagesToPending(dest, val) {
+				flushEarly = true
+			}
+		}
+
+		if flushEarly {
+			select {
+				case s.kick <-struct{}{}:
+				default:
+			}
 		}
 		s.mu.Unlock()
 
@@ -214,44 +266,60 @@ func main() {
 		})
 	})
 
-	// goroutine that flushes batch at the end of every tick calling gossip handler
-	// should be modular s.t. we can flush immediately (no batching)
-	go func() {
-		ticker := time.NewTicker(time.Millisecond*1000)
-		defer ticker.Stop()
-		for range ticker.C {
+	// handler for server to server broadcasting
+	n.Handle("gossip", func(msg maelstrom.Message) error {
+		var body struct {
+			Vals []int `json:"vals"`
+		}
+		if err := json.Unmarshal(msg.Body, &body); err != nil {
+			return err
+		}
+
+		unseenVals := s.addMessages(body.Vals...)
+		// propogate values but only when not using mesh
+		if !IGNORE_TOPOLOGY {
+			s.mu.Lock()
+			var flushEarly bool
 			for _, dest := range s.neighbors {
-				if dest == n.ID() {	
+				if msg.Src == dest {
 					continue
 				}
-				
-				// RPC gossip entire batch to neighboring nodes
-				this_batch := slices.Collect(maps.Keys(s.pending[dest])) // cast as slice
-				err := n.RPC(dest, map[string]any{
-						"type": "gossip",
-						"vals": this_batch,
-					}, 
-					// handler that removes acked values from batch
-					func(reply maelstrom.Message) error {
-						// runs later, when nb's reply arrives
-						if err := reply.RPCError(); err != nil {
-							log.Printf("gossip to %s failed: %v", dest, err)
-							return nil // keep pending, resend next tick
-						}
-						s.removeAcked(dest, this_batch...)
-						return nil
-					},
-				)
-				if err != nil {
-					log.Printf("RPC to %s failed: %v", dest, err)
+				if s.addMessagesToPending(dest, unseenVals...) {
+					flushEarly = true
 				}
 			}
-		}
-	}()
 
-	// goroutine v2: flush batch either at tick or overflow of batch_threshold
+			if flushEarly {
+				select {
+					case s.kick <-struct{}{}:
+					default:	// ensure we have non-blocking code inside lock
+				}
+			}
+			s.mu.Unlock()
+		}
+
+		// ack to sender node that values have been received
+		return n.Reply(msg, map[string]any{"type": "gossip_ok"})
+	})
+
+	// goroutine flusher v2: flush batch either at tick or overflow of batch_threshold
 	// tick flushes both pending and unacked -> retry interval essentially tick length
 	// overflow flushes only pending -> avoiding resending unacked messages
+	go func() {
+		ticker := time.NewTicker(time.Millisecond*700)
+		defer ticker.Stop()
+		var retry bool
+
+		for {
+			select {
+				case <-ticker.C:
+					retry = true
+				case <-s.kick:
+					retry = false
+			}
+			s.flush(retry)
+		}
+	}()
 
 	if err := n.Run(); err != nil {
 		log.Fatal(err)
